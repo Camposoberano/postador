@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Postador V2</title>
+    <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Postador <span>V2</span></h1>
+            <p>Automação Inteligente</p>
+        </header>
+
+        <main>
+            <section class="api-config">
+                <label for="geminiKey">Chave API Gemini</label>
+                <input type="password" id="geminiKey" placeholder="Colar chave aqui...">
+            </section>
+
+            <section class="post-config">
+                <label for="videoLink">Link do Vídeo/Site</label>
+                <input type="text" id="videoLink" placeholder="https://...">
+
+                <label for="basePrompt">Instrução para a IA (Opcional)</label>
+                <textarea id="basePrompt" placeholder="Ex: Crie uma legenda chamativa focada em empreendedorismo..."></textarea>
+            </section>
+
+            <section class="timing-config">
+                <label>Intervalo (minutos)</label>
+                <div class="range-inputs">
+                    <input type="number" id="minTime" value="3" min="1">
+                    <span>até</span>
+                    <input type="number" id="maxTime" value="5" min="2">
+                </div>
+            </section>
+
+            <div class="stats">
+                <p>Grupos capturados: <span id="groupCount">0</span></p>
+                <p>Progresso: <span id="progressText">Aguardando...</span></p>
+            </div>
+
+            <div class="log-container">
+                <label>Log de Atividades</label>
+                <div id="logConsole">Aguardando início...</div>
+            </div>
+
+            <div class="actions">
+                <button id="btnCapture" class="secondary">Capturar Grupos</button>
+                <button id="btnStart" class="primary">Iniciar Automação</button>
+                <button id="btnStop" class="danger hidden">Parar</button>
+            </div>
+        </main>
+        
+        <footer>
+            <p>Powered by Gemini AI</p>
+        </footer>
+    </div>
+    <script src="gemini_service.js"></script>
+    <script src="popup.js"></script>
+</body>
+</html>

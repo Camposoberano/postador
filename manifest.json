@@ -1,0 +1,28 @@
+{
+  "manifest_version": 3,
+  "name": "Postador Inteligente V2",
+  "version": "1.0.0",
+  "description": "Automação de postagens em grupos do Facebook com IA Gemini.",
+  "permissions": [
+    "storage",
+    "tabs",
+    "scripting",
+    "activeTab"
+  ],
+  "host_permissions": [
+    "https://*.facebook.com/*",
+    "https://generativelanguage.googleapis.com/*"
+  ],
+  "action": {
+    "default_popup": "popup.html"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://*.facebook.com/*"],
+      "js": ["content_script.js"]
+    }
+  ]
+}

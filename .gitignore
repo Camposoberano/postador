@@ -1,0 +1,9 @@
+# Chrome Extension .gitignore
+.DS_Store
+.vscode/
+.idea/
+.env
+*.log
+node_modules/
+*.pem
+*.crx
